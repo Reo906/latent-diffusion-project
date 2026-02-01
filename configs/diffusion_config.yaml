@@ -1,0 +1,28 @@
+device: auto   # auto | cpu | cuda | mps
+seed: 42
+diffusion:
+  train:
+    epochs: 100
+    lr: 2.0e-4
+    batch_size: 64
+    T: 300
+  model:
+    type: DiT  # DiT | FiLMCondDiT
+    method: rf # ddpm | rf
+    in_channels: 2 # Should match VAE latent_channels
+    latent_size: 4 # Should match VAE encoder output size
+    model_dim: 256
+    depth: 6
+    num_heads: 8
+    time_dim: 128
+    mlp_ratio: 4
+    dropout: 0.1
+  checkpoint:
+    latest_path: checkpoints/diffusion_rf/latest.pt
+    best_path: checkpoints/diffusion_rf/best.pt
+    pretrained_path: null # Path to pretrained diffusion model checkpoint (optional)
+vae:
+  train_config: configs/vae_config.yaml
+  checkpoint: checkpoints/vae/best.pt
+  train_latent_path: data/vae_train_latents.npz
+  val_latent_path: data/vae_val_latents.npz

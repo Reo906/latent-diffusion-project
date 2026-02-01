@@ -1,0 +1,18 @@
+device: auto   # auto | cpu | cuda | mps
+seed: 42
+data:
+  root: /path/to/.datasets
+  batch_size: 128
+  normalize:
+    mean: [0.5]
+    std:  [0.5]
+train:
+  epochs: 30
+  lr: 2.0e-4
+  beta_kl: 1.0
+model:
+  feature_maps: [32, 32, 64, 64]
+  latent_channels: 2
+checkpoint:
+  latest_path: checkpoints/vae/latest.pt
+  best_path: checkpoints/vae/best.pt
